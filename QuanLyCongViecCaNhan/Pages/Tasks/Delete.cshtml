@@ -1,0 +1,61 @@
+﻿@page "{id:int}"
+@model QuanLyCongViecCaNhan.Pages.Tasks.DeleteModel
+
+@{
+    ViewData["Title"] = "Xác nhận Xóa Công Việc";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.TaskDisplay != null)
+{
+    <h3>Bạn có chắc chắn muốn xóa công việc này không?</h3>
+    <div>
+        <h4>@Html.DisplayFor(model => model.TaskDisplay.Title)</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TaskDisplay.Description)
+            </dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrEmpty(Model.TaskDisplay.Description) ? "N/A" : Html.DisplayFor(model => model.TaskDisplay.Description))
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TaskDisplay.Status)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TaskDisplay.Status)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TaskDisplay.Priority)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TaskDisplay.Priority)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TaskDisplay.CreatedAt)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.TaskDisplay.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.TaskDisplay.DueDate)
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.TaskDisplay.DueDate.HasValue? Model.TaskDisplay.DueDate.Value.ToString("dd/MM/yyyy") : "N/A")
+            </dd>
+        </dl>
+
+        <form method="post" asp-page-handler="">
+            <input type="hidden" asp-for="TaskToDelete.Id" />
+
+            <button type="submit" class="btn btn-danger">Xóa</button> |
+            <a asp-page="./Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Không tìm thấy công việc để xóa, hoặc bạn không có quyền truy cập.</div>
+    <a asp-page="./Index" class="btn btn-primary">Quay lại Danh sách</a>
+}

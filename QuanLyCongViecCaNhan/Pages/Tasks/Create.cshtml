@@ -1,0 +1,63 @@
+﻿@page
+@model QuanLyCongViecCaNhan.Pages.Tasks.CreateModel
+
+@{
+    ViewData["Title"] = "Tạo Công Việc Mới";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h4>Công việc</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="TaskInput.Title" class="form-label"></label>
+                <input asp-for="TaskInput.Title" class="form-control" />
+                <span asp-validation-for="TaskInput.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TaskInput.Description" class="form-label"></label>
+                <textarea asp-for="TaskInput.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="TaskInput.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TaskInput.DueDate" class="form-label"></label>
+                <input asp-for="TaskInput.DueDate" class="form-control" type="date" /> 
+                <span asp-validation-for="TaskInput.DueDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TaskInput.Priority" class="form-label"></label>
+                <select asp-for="TaskInput.Priority" class="form-select" asp-items="Model.PriorityLevels">
+                    <option value="">-- Chọn Mức độ Ưu tiên --</option>
+                </select>
+                <span asp-validation-for="TaskInput.Priority" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TaskInput.Status" class="form-label"></label>
+                <select asp-for="TaskInput.Status" class="form-select" asp-items="Model.StatusLevels">
+                    <option value="">-- Chọn Trạng thái --</option>
+                </select>
+                <span asp-validation-for="TaskInput.Status" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary"  id = "create">Tạo mới</button>
+                <a asp-page="./Index" class="btn btn-secondary" id = "cancel">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

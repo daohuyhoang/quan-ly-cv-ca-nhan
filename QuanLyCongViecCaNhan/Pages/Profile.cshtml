@@ -1,0 +1,34 @@
+﻿@page
+@model QuanLyCongViecCaNhan.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Thông Tin Cá Nhân";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Thông tin tài khoản</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-4">Tên đăng nhập:</dt>
+            <dd class="col-sm-8">@Model.Username</dd>
+
+            <dt class="col-sm-4">Email:</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+
+            @* Ví dụ nếu bạn muốn hiển thị số điện thoại *@
+            @*
+            @if (!string.IsNullOrEmpty(Model.PhoneNumber))
+            {
+                <dt class="col-sm-4">Số điện thoại:</dt>
+                <dd class="col-sm-8">@Model.PhoneNumber</dd>
+            }
+            *@
+        </dl>
+        <p>
+            @* Link đến trang quản lý tài khoản của ASP.NET Core Identity *@
+            <a class="btn btn-primary" href="/Identity/Account/Manage">Quản lý tài khoản</a>
+        </p>
+    </div>
+</div>

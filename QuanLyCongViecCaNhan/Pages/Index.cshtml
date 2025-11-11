@@ -1,0 +1,16 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome"; // Đặt title để có thể ẩn footer trong _Layout
+}
+
+<div class="hero-section text-center">
+    <img src="~/images/hero-illustration.jpg" alt="Illustration of a person using a laptop" class="hero-image mb-4" />
+
+    <h1 class="hero-title mb-4">WELCOME!</h1>
+
+    <div class="hero-buttons">
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg px-5 py-2">Đăng Kí</a>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-lg px-5 py-2">Đăng Nhập</a>
+    </div>
+</div>

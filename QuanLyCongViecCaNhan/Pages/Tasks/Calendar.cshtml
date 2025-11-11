@@ -1,0 +1,137 @@
+﻿@page
+@model QuanLyCongViecCaNhan.Pages.Tasks.CalendarModel
+
+@{
+    ViewData["Title"] = "Lịch Công Việc";
+    var prevMonth = Model.CurrentMonth.AddMonths(-1);
+    var nextMonth = Model.CurrentMonth.AddMonths(1);
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="calendar-container mb-3">
+    <div class="calendar-header d-flex justify-content-between align-items-center mb-2">
+        <a asp-page="./Calendar" asp-route-year="@prevMonth.Year" asp-route-month="@prevMonth.Month" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left-short"></i> Tháng Trước
+        </a>
+        <h2>@Model.CurrentMonth.ToString("MMMM yyyy", new System.Globalization.CultureInfo("vi-VN"))</h2>
+        <a asp-page="./Calendar" asp-route-year="@nextMonth.Year" asp-route-month="@nextMonth.Month" class="btn btn-outline-primary">
+            Tháng Sau <i class="bi bi-arrow-right-short"></i>
+        </a>
+    </div>
+
+    <table class="table table-bordered calendar-table">
+        <thead>
+            <tr>
+                @foreach (var dayName in Model.DayNames)
+                {
+                    <th class="text-center week-day">@dayName</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int dayCounter = 0;
+            }
+            @for (int i = 0; i < (Model.Days.Count / 7); i++) 
+            {
+                <tr>
+                    @for (int j = 0; j < 7; j++) 
+                    {
+                        if (dayCounter < Model.Days.Count)
+                        {
+                            var day = Model.Days[dayCounter];
+                            var tdClass = "";
+                            if (!day.IsInCurrentMonth) { tdClass += " other-month"; }
+                            if (day.IsToday) { tdClass += " today"; }
+
+                            <td class="@tdClass calendar-day">
+                                <div class="day-number @(day.IsInCurrentMonth ? "" : "text-muted")">@day.Date.Day</div>
+                                <div class="tasks-on-day">
+                                    @foreach (var task in day.Tasks.OrderBy(t => t.Priority).ThenBy(t => t.Title).Take(3)) 
+                                    {
+                                        <a asp-page="./Details" asp-route-id="@task.Id"
+                                           class="task-entry priority-@(task.Priority.ToString().ToLower())"
+                                           title="@task.Title (@task.Status)">
+                                            @(task.Title.Length > 20 ? task.Title.Substring(0, 17) + "..." : task.Title)
+                                        </a>
+                                    }
+                                    @if (day.Tasks.Count > 3)
+                                    {
+                                        <small class="text-muted d-block text-center"><em>+ @(day.Tasks.Count - 3) thêm...</em></small>
+                                    }
+                                </div>
+                            </td>
+                            dayCounter++;
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .calendar-table th.week-day {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .calendar-day {
+            height: 120px; /* Điều chỉnh chiều cao ô */
+            vertical-align: top;
+            padding: 5px;
+            position: relative; /* Cho day-number */
+        }
+        .day-number {
+            font-size: 0.9em;
+            font-weight: bold;
+            text-align: right;
+        }
+        .other-month .day-number {
+            color: #ccc;
+        }
+        .today {
+            background-color: #fff3cd; /* Màu vàng nhạt cho ngày hôm nay */
+        }
+        .today .day-number {
+            /* background-color: #0d6efd; */
+            /* color: white; */
+            /* border-radius: 50%; */
+            /* padding: 2px 5px; */
+            /* display: inline-block; */
+        }
+
+        .tasks-on-day {
+            margin-top: 5px;
+            font-size: 0.8em;
+            max-height: 80px; /* Giới hạn chiều cao phần task */
+            overflow-y: auto; /* Thêm scroll nếu nhiều task */
+        }
+        .task-entry {
+            display: block;
+            padding: 2px 4px;
+            margin-bottom: 3px;
+            border-radius: 3px;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .task-entry:hover {
+            opacity: 0.8;
+        }
+        /* Màu sắc dựa trên mức độ ưu tiên */
+        .priority-low { background-color: #198754; } /* Green */
+        .priority-medium { background-color: #ffc107; color: #000 !important; } /* Yellow */
+        .priority-high { background-color: #dc3545; } /* Red */
+
+    </style>
+}

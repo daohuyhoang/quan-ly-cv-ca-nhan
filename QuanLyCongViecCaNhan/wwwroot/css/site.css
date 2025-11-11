@@ -1,0 +1,209 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+/* --- CUSTOM STYLES (MAGNETIC BLUE THEME - FINAL) --- */
+
+/* 1. Định nghĩa màu sắc chủ đạo và Font */
+:root {
+    --primary-navy: #1B2649; /* Màu Magnetic Blue bạn muốn */
+    --primary-navy-rgb: 27, 38, 73; /* Giá trị RGB tương ứng */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 2. Ghi đè màu mặc định của Bootstrap (SỬ DỤNG MÀU MAGNETIC BLUE) */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--primary-navy);
+    --bs-btn-border-color: var(--primary-navy);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1B2649; /* Màu đậm hơn một chút khi hover */
+    --bs-btn-hover-border-color: #121c35;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #121c35;
+    --bs-btn-active-border-color: #0f182a;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary-navy);
+    --bs-btn-border-color: var(--primary-navy);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--primary-navy);
+    --bs-btn-hover-border-color: var(--primary-navy);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--primary-navy);
+    --bs-btn-active-border-color: var(--primary-navy);
+}
+
+
+/* 3. Định dạng cho Landing Page (Hero Section) */
+.hero-section {
+    max-width: 600px;
+    margin: 40px auto; /* Căn giữa và tạo khoảng cách */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    width: 350px; /* Giới hạn chiều rộng ảnh */
+}
+
+.hero-title {
+    font-weight: 700; /* Bold */
+    font-size: 2.5rem; /* Cỡ chữ to */
+    color: var(--primary-navy);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem; /* Khoảng cách giữa 2 nút */
+    margin-top: 1rem;
+}
+
+    .hero-buttons .btn {
+        border-radius: 8px; /* Bo tròn góc nút */
+        font-weight: 600;
+        border-width: 2px;
+        padding-left: 2.5rem; /* Tăng padding để nút dài hơn */
+        padding-right: 2.5rem;
+    }
+
+/* 4. Tùy chỉnh Navbar */
+.navbar-brand span {
+    color: var(--primary-navy);
+    font-size: 1.3rem;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: var(--primary-navy);
+}
+
+
+/* --- CUSTOM STYLES Đăng kí (MAGNETIC BLUE THEME) --- */
+
+/* 1. Định nghĩa màu sắc chủ đạo và Font */
+:root {
+    --primary-navy: #1B2649; /* Màu Magnetic Blue bạn muốn */
+    --primary-navy-rgb: 27, 38, 73; /* Giá trị RGB tương ứng */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 2. Ghi đè màu mặc định của Bootstrap (SỬ DỤNG MÀU MAGNETIC BLUE) */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--primary-navy);
+    --bs-btn-border-color: var(--primary-navy);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #15203d; /* Màu đậm hơn một chút khi hover */
+    --bs-btn-hover-border-color: #121c35;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #121c35;
+    --bs-btn-active-border-color: #0f182a;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary-navy);
+    --bs-btn-border-color: var(--primary-navy);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--primary-navy);
+    --bs-btn-hover-border-color: var(--primary-navy);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--primary-navy);
+    --bs-btn-active-border-color: var(--primary-navy);
+}
+
+
+/* 3. Định dạng cho Landing Page (Hero Section) */
+.hero-section {
+    max-width: 600px;
+    margin: 40px auto; /* Căn giữa và tạo khoảng cách */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    width: 350px; /* Giới hạn chiều rộng ảnh */
+}
+
+.hero-title {
+    font-weight: 700; /* Bold */
+    font-size: 2.5rem; /* Cỡ chữ to */
+    color: var(--primary-navy);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem; /* Khoảng cách giữa 2 nút */
+    margin-top: 1rem;
+}
+
+    .hero-buttons .btn {
+        border-radius: 8px; /* Bo tròn góc nút */
+        font-weight: 600;
+        border-width: 2px;
+        padding-left: 2.5rem; /* Tăng padding để nút dài hơn */
+        padding-right: 2.5rem;
+    }
+
+/* 4. Tùy chỉnh Navbar */
+.navbar-brand span {
+    color: var(--primary-navy);
+    font-size: 1.3rem;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: var(--primary-navy);
+}
+
+/* 5. ĐỊNH DẠNG CHO CÁC TRANG AUTHENTICATION (Đăng ký, Đăng nhập...) */
+.auth-container {
+    max-width: 450px; /* Giới hạn chiều rộng của form */
+    margin: 40px auto; /* Căn giữa theo chiều ngang */
+}
+
+    .auth-container h1,
+    .auth-container h4 {
+        text-align: center; /* Căn giữa các tiêu đề */
+    }
+
+    .auth-container h4 {
+        font-weight: 400;
+        color: #6c757d; /* Màu xám cho tiêu đề phụ */
+        margin-bottom: 1.5rem;
+    }
+
+    .auth-container .btn-primary {
+        padding: 0.75rem;
+        font-weight: 600;
+        border-radius: 8px;
+    }

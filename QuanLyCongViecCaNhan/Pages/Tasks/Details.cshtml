@@ -1,0 +1,64 @@
+﻿@page "{id:int?}"
+@model QuanLyCongViecCaNhan.Pages.Tasks.DetailsModel
+
+@{
+    ViewData["Title"] = "Chi Tiết Công Việc";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.Task != null)
+{
+    <div>
+        <h4>@Html.DisplayFor(model => model.Task.Title)</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Task.Description)
+            </dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrEmpty(Model.Task.Description) ? "N/A" : Html.DisplayFor(model => model.Task.Description))
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Task.Status)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Task.Status)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Task.Priority)
+            </dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.Task.Priority)
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Task.CreatedAt)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Task.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+            </dd>
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Task.DueDate)
+            </dt>
+            <dd class="col-sm-9">
+                @(Model.Task.DueDate.HasValue? Model.Task.DueDate.Value.ToString("dd/MM/yyyy") : "N/A")
+            </dd>
+            @if (Model.Task.UpdatedAt.HasValue)
+            {
+                <dt class="col-sm-3">
+                    @Html.DisplayNameFor(model => model.Task.UpdatedAt)
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.Task.UpdatedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                </dd>
+            }
+        </dl>
+    </div>
+    <div>
+        <a asp-page="./Index" class="btn btn-secondary">Quay lại Danh sách</a>
+    </div>
+}
+else
+{
+    <p>Không tìm thấy thông tin công việc.</p>
+}
